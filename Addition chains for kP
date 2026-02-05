@@ -1,0 +1,28 @@
+def generate_series_from_number(n):
+    # Step 1: Recursively collect the left path
+    def left_path(x):
+        if x <= 0:
+            return [0]
+        left = x // 2
+        return left_path(left) + [x]
+
+    # Step 2: Generate series with number and number + 1, excluding n + 1
+    path = left_path(n)
+    series = set()
+    for num in path:
+        series.add(num)
+        if num + 1 != n + 1:
+            series.add(num + 1)
+
+    sorted_series = sorted(series)
+    length_of_chain = len(sorted_series) - 1  # corrected definition
+
+    # Print results
+    print(f"Series for {n}: {sorted_series}")
+    print(f"Length of chain: {length_of_chain}\n")
+
+    # Return both for further use
+    return sorted_series, length_of_chain
+
+# ✅ Example calls
+generate_series_from_number(n)
